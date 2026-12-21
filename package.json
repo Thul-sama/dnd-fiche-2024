@@ -7,7 +7,6 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "spells": "node scripts/build-spells.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

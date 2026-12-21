@@ -183,6 +183,7 @@ function SpellDetail({ spell: s, c, known, onClose, onCast, onRemove, onAdd, onT
   const pactOk = s.level > 0 && sc.pact.max - sc.pact.used > 0 && sc.pact.level >= s.level
   return (
     <Modal title={s.name} onClose={onClose}>
+      {s.nameEn && <p className="muted small spell-en">VO : {s.nameEn}</p>}
       <p className="spell-sub">
         {s.level === 0 ? `Sort mineur · ${SCHOOLS[s.school]}` : `${SCHOOLS[s.school]} de niveau ${s.level}`}
         {s.ritual && ' (rituel)'}
@@ -197,6 +198,7 @@ function SpellDetail({ spell: s, c, known, onClose, onCast, onRemove, onAdd, onT
       <div className="spell-text">
         <Blocks blocks={s.text} />
         {s.higher && <Blocks blocks={s.higher} />}
+        {s.stat && <div className="statblock"><Blocks blocks={s.stat} /></div>}
       </div>
       <div className="modal-actions">
         {known ? (

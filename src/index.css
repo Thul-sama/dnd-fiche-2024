@@ -233,6 +233,9 @@ table { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin: 0.5r
 caption { text-align: left; font-weight: 700; padding-bottom: 0.25rem; }
 th, td { border: 1px solid var(--line); padding: 0.3rem 0.45rem; text-align: left; vertical-align: top; }
 .attribution { margin-top: 0.75rem; }
+.spell-en { margin: -0.3rem 0 0.2rem; }
+.statblock { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--bg); }
+.statblock > p:first-child strong { font-size: 1.05rem; color: var(--accent-2); }
 
 /* ---------- Liste des personnages ---------- */
 .list-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }

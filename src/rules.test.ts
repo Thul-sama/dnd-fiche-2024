@@ -115,6 +115,10 @@ describe('base de sorts SRD', () => {
   it('contient les 339 sorts du SRD 5.2.1 avec des identifiants uniques', () => {
     expect(spells).toHaveLength(339)
     expect(new Set(spells.map((s) => s.id)).size).toBe(339)
-    expect(spells.find((s) => s.name === 'Fireball')?.classes).toContain('magicien')
+    const fireball = spells.find((s) => s.id === 'srd-fireball')
+    expect(fireball?.name).toBe('Boule de feu')
+    expect(fireball?.nameEn).toBe('Fireball')
+    expect(fireball?.classes).toContain('magicien')
+    expect(spells.every((s) => s.name && s.text.length > 0)).toBe(true)
   })
 })

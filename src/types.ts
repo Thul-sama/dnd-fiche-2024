@@ -11,6 +11,8 @@ export type TextBlock =
 export interface Spell {
   id: string
   name: string
+  /** Nom anglais (sorts du SRD), utilisé aussi pour la recherche */
+  nameEn?: string
   level: number
   school: SchoolCode
   time: string
@@ -22,6 +24,8 @@ export interface Spell {
   classes: string[]
   text: TextBlock[]
   higher?: TextBlock[]
+  /** Profil de jeu de la créature invoquée (sorts de convocation) */
+  stat?: TextBlock[]
   /** true pour un sort saisi à la main par l'utilisateur */
   custom?: boolean
 }

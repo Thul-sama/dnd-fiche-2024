@@ -100,9 +100,10 @@ export default function App() {
 
       {!active && (
         <footer className="footer muted small">
-          Contient des éléments du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC,
-          disponible sur <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noreferrer">dndbeyond.com/srd</a>,
-          sous licence <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noreferrer">CC-BY-4.0</a>.
+          Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the
+          Coast LLC, disponible à l’adresse <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noreferrer">https://www.dndbeyond.com/srd</a>.
+          Le SRD 5.2.1 est régi par la Licence Creative Commons Attribution 4.0 International, disponible à l’adresse{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noreferrer">https://creativecommons.org/licenses/by/4.0/legalcode</a>.
           Outil non officiel, non affilié à Wizards of the Coast.
         </footer>
       )}

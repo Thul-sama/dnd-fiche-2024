@@ -33,7 +33,7 @@ export function SpellBrowser({ c, update, srd, defaultClass, onClose, onOpen }: 
       .filter((s) => (level === '' || s.level === Number(level))
         && (school === '' || s.school === school)
         && (cls === '' || s.custom || s.classes.includes(cls))
-        && (nq === '' || normalizeSearch(s.name).includes(nq)))
+        && (nq === '' || normalizeSearch(s.name).includes(nq) || (s.nameEn !== undefined && normalizeSearch(s.nameEn).includes(nq))))
       .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
   }, [all, q, level, school, cls])
 
@@ -65,7 +65,7 @@ export function SpellBrowser({ c, update, srd, defaultClass, onClose, onOpen }: 
   return (
     <Modal title="Ajouter des sorts" onClose={onClose} wide>
       <div className="filters">
-        <Field label="Recherche (nom anglais)" className="wide"><TextInput value={q} onChange={(v) => { setQ(v); setLimit(PAGE) }} placeholder="ex. fire, cure…" /></Field>
+        <Field label="Recherche" className="wide"><TextInput value={q} onChange={(v) => { setQ(v); setLimit(PAGE) }} placeholder="ex. boule de feu, soins, fireball…" /></Field>
         <Field label="Niveau">
           <select value={level} onChange={(e) => { setLevel(e.target.value); setLimit(PAGE) }}>
             <option value="">Tous</option>
@@ -111,7 +111,7 @@ export function SpellBrowser({ c, update, srd, defaultClass, onClose, onOpen }: 
         <button type="button" className="btn ghost full" onClick={() => setLimit(limit + PAGE)}>Afficher plus ({results.length - limit} restants)</button>
       )}
       <p className="muted small attribution">
-        Sorts issus du System Reference Document 5.2.1 © Wizards of the Coast LLC, sous licence CC-BY-4.0. Textes en anglais.
+        Sorts issus du System Reference Document 5.2.1 (version française) de Wizards of the Coast LLC, sous licence CC-BY-4.0.
       </p>
     </Modal>
   )

@@ -164,7 +164,7 @@ export function Blocks({ blocks }: { blocks: TextBlock[] }) {
           )
         return (
           <p key={i}>
-            {b.h && <strong>{b.h}. </strong>}
+            {b.h && <strong>{b.p ? `${b.h}. ` : b.h}</strong>}
             {b.p}
           </p>
         )
